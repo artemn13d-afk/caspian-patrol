@@ -1,0 +1,79 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Махачкала • Береговой патруль</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;background:#102732;color:#fff4d7;font: bold 15px system-ui;padding:2vw}header,footer,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}h1{font:italic 1000 clamp(22px,3vw,40px) Arial;margin:0 auto 0 0;letter-spacing:-1px}small{display:block;color:#70ded2;letter-spacing:3px;font: bold 12px system-ui}header b,button{background:#234454;border:1px solid #406070;padding:12px;border-radius:12px;color:inherit;font:inherit}button{cursor:pointer;box-shadow:0 3px #081c25}button:hover,.on{border-color:#ffcd57;background:#365765}.on,#go{background:#ffcb54;color:#182f39}canvas{width:100%;display:block;border-radius:18px;cursor:pointer}main{display:grid;grid-template-columns:1fr 224px;gap:15px}aside{display:grid;grid-template-columns:1fr 1fr;gap:7px}aside button{padding:4px;font-size:13px}i{display:block;font:28px system-ui}em{display:block;color:#ffcd57;font-style:normal}.on em{color:inherit}#tip{flex:1;min-width:190px}#dance{background:#724ba0}#go{margin-left:auto}button:disabled{opacity:.55;cursor:default}#hp{color:#ff9684}#money{color:#ffd26e}@media(max-width:850px){main{grid-template-columns:1fr}aside{grid-template-columns:repeat(4,1fr)}button,header b{font-size:12px;padding:8px}h1{width:100%}body{font-size:13px}}
+</style>
+<header><h1><small>МАХАЧКАЛА　 /　 TOWER DEFENSE</small>Переполох на набережной</h1><b id=hp></b><b id=money></b><b id=wave></b></header>
+<main><canvas width=900 height=540></canvas><aside></aside></main>
+<section><span id=tip></span><button id=up></button><button id=sell></button></section>
+<footer><button id=dance>♫ Лезгинка</button><button id=speed>×1</button><button id=pause>Ⅱ Пауза</button><button id=go></button></footer>
+<script>
+const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),D=[
+['👵','Бабушки',75,130,8,.75,'Сплетни замедляют на 55%'],['📻','Гопники',105,115,18,1.3,'Бас оглушает группу'],['🤼','Борцы',115,95,22,.95,'Отбрасывают робота'],['🪂','ВДВ',185,142,36,1.55,'Ударная волна по площади'],['🍢','Шашлычник',125,135,13,.95,'Дым замедляет группу'],['🚗','Приора',250,999,14,4,'Заезд по всей дороге'],['🎤','Тамада',160,154,16,1.1,'Танец задерживает цель'],['🚐','Маршрутка',200,105,44,2,'Останавливает группу']],
+P=[[-30,200],[220,200],[220,410],[440,410],[440,200],[655,200],[655,410],[930,410]],
+A=[[85,285],[145,352],[306,246],[332,330],[326,479],[514,362],[574,277],[544,132],[742,212],[765,330],[580,465],[810,480]].map(([x,y])=>({x,y})),
+dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+let cash=340,h=15,w=0,k=0,t=null,E=[],F=[],run=false,left=0,next=0,cd=0,boost=0,spd=1,paused=false,end='',time=0
+function pos(e){let d=e.d;for(let i=1;i<P.length;i++){let [x,y]=P[i-1],[a,b]=P[i],l=Math.hypot(a-x,b-y);if(d<=l){e.x=x+(a-x)*d/l;e.y=y+(b-y)*d/l;return true}d-=l}}
+D.forEach(([icon,name,p],i)=>{let b=document.createElement('button');b.innerHTML='<i>'+icon+'</i>'+name+'<em>'+p+' ₽</em>';b.onclick=()=>{k=i;t=null;ui()};$('aside').append(b)})
+function combo(a){return A.some(b=>b.l&&a.k!==b.k&&dist(a,b)<185)}
+function cost(){return Math.round(D[t.k][2]*t.l*.8)}
+function ui(){
+$('#hp').textContent='♥ '+h;$('#money').textContent=cash+' ₽';$('#wave').textContent='Волна '+w+' / 30'
+Array.from($('aside').children).forEach((b,i)=>b.className=i===k&&!t?'on':'')
+$('#tip').textContent=t?D[t.k][1]+' • ур. '+t.l+' • '+D[t.k][6]+(combo(t)?' • связка +20%':''):D[k][6]+' • '+(cash<D[k][2]?'Не хватает рублей':'Выбери площадку «+»') 
+$('#up').hidden=$('#sell').hidden=!t
+if(t){$('#up').textContent=t.l===5?'Максимум':'↑ '+cost()+' ₽';$('#up').disabled=t.l===5||cash<cost();$('#sell').textContent='Продать за '+Math.floor(t.p*.7)+' ₽'}
+$('#go').textContent=end?'Заново':run?'Осталось '+(left+E.length):'▶ Волна '+(w+1)+((w+1)%5?'':' • БОСС')
+$('#go').disabled=!end&&(run||paused||!A.some(a=>a.l))
+$('#dance').disabled=!run||paused||cd>0;$('#dance').textContent='♫ Лезгинка '+(boost>0?Math.ceil(boost)+' с':cd>0?Math.ceil(cd)+' с':'')
+}
+cv.onclick=e=>{if(end)return;let r=cv.getBoundingClientRect(),a=A.find(a=>dist(a,{x:(e.clientX-r.left)*900/r.width,y:(e.clientY-r.top)*540/r.height})<36)
+if(a&&!a.l&&cash>=D[k][2]){cash-=D[k][2];Object.assign(a,{l:1,k,p:D[k][2],wait:0})}t=a?.l?a:null;ui()}
+$('#up').onclick=()=>{cash-=cost();t.p+=cost();t.l++;ui()}
+$('#sell').onclick=()=>{cash+=Math.floor(t.p*.7);t.l=0;t=null;ui()}
+$('#speed').onclick=e=>e.target.textContent='×'+(spd=spd%3+1)
+$('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'▶ Продолжить':'Ⅱ Пауза';ui()}
+$('#dance').onclick=()=>{boost=7;cd=32;ui()}
+$('#go').onclick=()=>{if(end)return location.reload();run=true;left=8+ ++w;next=0;t=null;ui()}
+function tick(dt){
+if(!run||paused||end)return
+cd-=dt;boost-=dt;next-=dt
+if(left&&next<=0){let boss=w%5===0&&left===1,fast=!boss&&w>=3&&left%4===0,max=Math.round((34+6*w)*1.062**w*(boss?7:fast?.68:1));E.push({d:0,max,hp:max,boss,fast,stop:0,slow:0});left--;next=.92-w*.015}
+for(let e of E){e.stop-=dt;e.slow-=dt;if(e.stop<=0)e.d+=dt*(64+w*.9)*(e.fast?1.65:e.boss?.72:1)*(e.slow>0?.45:1);if(!pos(e)){h=Math.max(0,h-(e.boss?5:1));e.gone=true}}
+E=E.filter(e=>!e.gone).sort((a,b)=>b.d-a.d)
+for(let a of A){if(!a.l||(a.wait-=dt*(boost>0?2:1))>0)continue
+let j=a.k,[,,,range,power,delay]=D[j],q=E.find(e=>e.hp>0&&dist(e,a)<=range)
+if(!q)continue;a.wait=delay
+for(let e of E){if(e!==q&&j!==5&&(![1,3,4,7].includes(j)||dist(e,q)>57))continue
+e.hp-=power*1.72**(a.l-1)*(combo(a)?1.2:1)
+if(j===0||j===4)e.slow=1.6
+if([1,6,7].includes(j))e.stop=([0,.28,0,0,0,0,.62,.75][j])*(e.boss?.3:1)
+if(j===2)e.d=Math.max(0,e.d-(e.boss?5:25))
+F.push({a,x:e.x,y:e.y,life:.17})}}
+E=E.filter(e=>{if(e.hp>0)return true;cash+=e.boss?90:7;return false})
+F=F.filter(f=>(f.life-=dt)>0)
+if(!h)end='Роботы прорвались!'
+else if(!left&&!E.length){run=false;cash+=80+w*4;if(w===30)end='Набережная спасена!'}
+ui()}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function line(p,col,width){c.beginPath();p.forEach(([x,y])=>c.lineTo(x,y));c.lineJoin='round';c.strokeStyle=col;c.lineWidth=width;c.stroke()}
+function label(s,x,y,size,col='#fff'){c.font='900 '+size+'px Arial';c.fillStyle=col;c.textAlign='center';c.fillText(s,x,y)}
+function draw(){
+rect(0,0,900,540,'#88bd72');rect(0,0,900,130,'#ffcb8c');dot(695,44,33,'#fff1ad')
+for(let i=0;i<17;i++){let x=i*59,y=12+26*Math.sin(i*4)**2;c.beginPath();c.moveTo(x-100,75);c.lineTo(x,y);c.lineTo(x+95,75);c.fillStyle=i%2?'#748a99':'#607e89';c.fill()}
+rect(0,60,900,85,'#34b9c3')
+for(let i=0;i<65;i++)rect((i*177+time*11)%900,63+i*23%75,10+i%27,2,'#90e3da')
+for(let i=0;i<14;i++){let x=i*34,y=44+i*19%26;rect(x,y,31,76-y,i%2?'#f7dda6':'#edaa76');rect(x-2,y-4,35,5,'#ac5844');for(let j=0;j<3;j++)rect(x+4+j*9,y+4,5,7,'#406576')}
+label('⛵',810,106,43);rect(0,141,900,15,'#ffe0ab')
+for(let i=0;i<370;i++)rect(i*139%900,161+i*79%378,5,3,'#a6d17b')
+for(let [x,y] of [[45,375],[88,455],[175,500],[402,500],[502,255],[614,121],[710,509],[838,178],[863,240],[54,505],[376,184],[32,324],[855,310]]){dot(x+6,y+6,25,'#528958');dot(x,y,24,'#206c55');dot(x-5,y-9,19,'#369961');dot(x-10,y-15,11,'#70bc61')}
+line(P,'#558765',82);line(P,'#ffe0a4',74);line(P,'#c79868',58);line(P,'#e6b983',52);c.setLineDash([14,15]);line(P,'#ffdfaa',4);c.setLineDash([])
+label('➜',45,211,32,'#995337');label('🏁',866,417,40)
+if(t)dot(t.x,t.y,D[t.k][3],'#ffffff38')
+for(let a of A){let {x,y,l}=a;dot(x,y+5,29,'#44725b');dot(x,y,29,a===t?'#ffcd48':'#fff1bf');dot(x,y,25,l?'#234454':'#65996d');label(l?D[a.k][0]:'+',x,y+10,30);if(l){dot(x+20,y+18,11,'#ffcb54');label(l,x+20,y+23,14,'#183748')}}
+for(let e of E){let {x,y,boss}=e,r=boss?25:15;y+=Math.sin(time*10+x)*2;dot(x,y+8,r,'#534756');rect(x-r,y-r,2*r,2*r,e.stop>0?'#ffe164':e.slow>0?'#6deaff':boss?'#832cbc':e.fast?'#ee8257':'#ce4464');rect(x-r+3,y-7,r*2-6,13,'#192e42');for(let u of [-1,1])dot(x+u*6,y,3,'#69ffff');rect(x-r,y-r-8,r*2,4,'#42333a');rect(x-r,y-r-8,r*2*e.hp/e.max,4,'#91ff9c');if(boss)label('👑',x,y-r-10,23)}
+for(let f of F)line([[f.a.x,f.a.y],[f.x,f.y]],'#fff796',3)
+if(end||paused){rect(0,0,900,540,'#102732aa');label(end||'Пауза',450,282,42)}}
+let last=performance.now();function frame(n){let dt=Math.min(.06,(n-last)/1000);last=n;if(!paused)time+=dt;for(let i=0;i<spd;i++)tick(dt);draw();requestAnimationFrame(frame)}ui();requestAnimationFrame(frame)
+</script></html>
