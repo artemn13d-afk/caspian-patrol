@@ -13,7 +13,7 @@ aside em{display:inline-block;white-space:nowrap;font-size:11px;margin-left:4px}
 <header><h1><small>ФЕСТИВАЛЬ • 3D</small>Разгон гейпарада в Махачкале</h1><b id=hp></b><b id=money></b><b id=wave></b></header>
 <main><div id=scene><canvas width=900 height=540></canvas><div id=cam><button id=cc>↶</button><button id=home>Общий вид</button><button id=cw>↷</button><button id=zoom>＋</button><button id=out>−</button></div></div><aside></aside></main>
 <div id=district></div><div style="font-size:13px;margin:6px 0" id=routes></div><section><span id=tip></span><button id=inspect hidden>Рассмотреть</button><button id=up></button><button id=sell></button></section><div id=pair></div>
-<footer><button id=dance>♫ Лезгинка</button><button id=speed>×1</button><button id=pause>Ⅱ Пауза</button><select aria-label="Музыка" id=playlist style="background:#234454;border:1px solid #406070;border-radius:10px;padding:10px;color:#fff4d7"><option value=auto>Автомикс</option><option value=disco>Каспийское диско</option><option value=chant>Оа-эй</option><option value=folk>Ритмы гор</option><option value=funk>Фанк на причале</option><option value=wave>Неоновый закат</option><option value=brass>Медный перевал</option><option value=neon>Ночной форсаж</option><option value=samba>Самба у моря</option><option hidden value=local>Мои треки</option></select><button onclick="document.getElementById('mp3').click()">＋ MP3</button><input id=mp3 type=file accept="audio/*" multiple hidden><button id=music>♫ Включить</button><input id=volume type=range min=0 max=100 value=35 aria-label="Громкость музыки" title="Громкость музыки" style="accent-color:#ffcb54;width:95px"><button id=go></button></footer><details><summary>Все комбо · как собрать</summary><div id=catalog></div></details><p style="font-weight:400;color:#abcdce">За 6 этапов пройди 24 волны. В каждой волне 2–4 платформы. В четвёртой волне этапа едет хедлайнер. Полоска плохого настроения убывает от зелёного к красному. Когда полоска опустеет, гость радостно убежит. Если он дойдёт до финиша с плохим настроением, фестиваль потеряет звезду. Хедлайнер стоит пяти звёзд. Ставь разные площадки рядом для бонуса +20%. Перетаскивай карту для обзора.</p>
+<footer><button id=dance>♫ Лезгинка</button><button id=speed>×1</button><button id=pause>Ⅱ Пауза</button><select aria-label="Музыка" id=playlist style="background:#234454;border:1px solid #406070;border-radius:10px;padding:10px;color:#fff4d7"><option value=auto>Автомикс</option><option value=disco>Каспийское диско</option><option value=chant>Оа-эй</option><option value=folk>Ритмы гор</option><option value=funk>Фанк на причале</option><option value=wave>Неоновый закат</option><option value=brass>Медный перевал</option><option value=neon>Ночной форсаж</option><option value=samba>Самба у моря</option><option value=lagoon>Лазурная лагуна</option><option value=pulse>Пульс проспекта</option><option value=dunes>Танец дюн</option><option value=pier>Старый причал</option><option value=rally>Ралли 05</option><option value=moon>Лунная гавань</option><option value=carnival>Карнавал огней</option><option value=highland>Горная тропа</option><option value=chrome>Хром и неон</option><option value=finale>Финальный аккорд</option><option hidden value=local>Мои треки</option></select><button onclick="document.getElementById('mp3').click()">＋ MP3</button><input id=mp3 type=file accept="audio/*" multiple hidden><button id=music>♫ Включить</button><input id=volume type=range min=0 max=100 value=35 aria-label="Громкость музыки" title="Громкость музыки" style="accent-color:#ffcb54;width:95px"><button id=go></button></footer><details><summary>Все комбо · как собрать</summary><div id=catalog></div></details><p style="font-weight:400;color:#abcdce">За 16 этапов пройди 64 волны. В каждой волне 2–6 платформы. В четвёртой волне этапа едет хедлайнер. Полоска плохого настроения убывает от зелёного к красному. Когда полоска опустеет, гость радостно убежит. Если он дойдёт до финиша с плохим настроением, фестиваль потеряет звезду. Хедлайнер стоит пяти звёзд. Ставь разные площадки рядом для бонуса +20%. Перетаскивай карту для обзора.</p>
 <!--The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -3721,7 +3721,7 @@ const routeColors=['#ffbb47','#42e5fa','#abff89'],routeLabels=['Серпанти
 function routeSet(w){return [[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]][(w-1)%6]}
 function routeGuide(){
  if(or<.6||Sn)return
- const active=routeSet(Math.min(24,Di?Re:Re+1))
+ const active=routeSet(Math.min(64,Di?Re:Re+1))
  const ctx=$t
  ctx.save();ctx.lineJoin='round';ctx.lineCap='round'
  for(let id of active){
@@ -3761,7 +3761,7 @@ function ka(g){
  }
  return false
 }
-const districts=['Старт у моря','Парк аттракционов','Рыночная площадь','Порт','Огни Каспия','Большой финал']
+const districts=['Старт у моря','Парк аттракционов','Рыночная площадь','Порт','Огни Каспия','Площадь фонтанов','Лазурная бухта','Ночной проспект','Песчаная коса','Старый причал','Кольцевая','Лунная гавань','Карнавальная площадь','Горная дорога','Зеркальный квартал','Большой финал']
 const links=[
  [0,6,'Сарафанное радио','Обе башни замедляют гостя на 2,4 с.'],
  [1,13,'Двойной бас','Перезарядка на 25% короче.'],
@@ -3774,8 +3774,8 @@ const links=[
 ]
 let queue=[],waveSize=0
 function district(w){return Math.floor((Math.max(1,w)-1)/4)}
-function floats(w){return 2+Math.floor(district(w)/2)}
-function waveLabel(w){return 'Этап '+(district(w)+1)+'/6 · Волна '+((w-1)%4+1)+'/4'}
+function floats(w){return Math.min(6,2+Math.floor(district(w)/2))}
+function waveLabel(w){return 'Этап '+(district(w)+1)+'/16 · Волна '+((w-1)%4+1)+'/4'}
 function partner(a){let pair=links.find(c=>c[0]===a.k||c[1]===a.k);return pair&&Bn.find(b=>b.l&&b.k===(pair[0]===a.k?pair[1]:pair[0])&&ji(a,b)<185)}
 function comboId(a){return partner(a)?links.findIndex(c=>c[0]===a.k||c[1]===a.k):-1}
 function comboBonus(id,g){return (id===2&&g.fast||id===4&&g.parade)?2:id===7&&g.hp/g.max<.5?1.6:1}
@@ -3795,7 +3795,7 @@ function plotLinks(){
  $t.restore()
 }
 function roadPlan(w){
- const num=floats(w),total=14+2*w+2*district(w)
+ const num=floats(w),total=w<=24?14+2*w+2*district(w):72+Math.ceil((w-24)*.62)
  const queue=[],routes=routeSet(w);let serial=0
  for(let k=0;k<num;k++){
  let rest=Math.floor((total-num)*(k+1)/num)-Math.floor((total-num)*k/num)
@@ -3811,7 +3811,7 @@ function paradeRow(){
  const lanes=count===3?[-24,0,24]:count===2?[-13,13]:[0]
  for(let j=0;j<count;j++){
  let costume=final?(Re+row.slot*3)%8:fast?[2,5,7][j]:(Re+number+j*3)%8
- let n=Math.round((34+6*Re)*1.084**Re*(1+district(Re)*.12)*(boss?7:fast?.68:final?1.6:[1,.88,1.08,1.15,.96,.93,1.12,.88][costume]))
+ let n=Math.round((34+6*Math.min(Re,24))*1.084**Math.min(Re,24)*(1+Math.min(5,district(Re))*.12)*(1+.018*Math.max(0,Re-24))*(boss?7:fast?.68:final?1.6:[1,.88,1.08,1.15,.96,.93,1.12,.88][costume]))
  He.push({route,d:-45,lane:lanes[j],row:number,style:costume,parade:final,slot:row.slot,theme:final?(Re+row.slot-1)%3:0,max:n,hp:n,boss,fast,stop:0,slow:0})
  }
  ni-=count;rr=final?1.42:Math.max(.92,(.53-Re*.008)*count)
@@ -3826,19 +3826,19 @@ function march(dt){
  for(let g of He){
  if(last!==g.row){cap=front-(g.parade||previousFloat?116:65);previousFloat=g.parade;last=g.row}
  g.sundae=Math.max(0,(g.sundae||0)-dt);g.slow-=dt;g.stop-=dt
- const speed=(64+Re*.9)*(g.fast?1.65:g.boss?.72:g.parade?.88:1)
+ const speed=(64+Math.min(Re,24)*.9+Math.max(0,Re-24)*.16)*(g.fast?1.65:g.boss?.72:g.parade?.88:1)
  if(g.stop<=0)g.d=Math.min(cap,g.d+dt*speed*(g.slow>0?.45:1))
  front=Math.min(front,g.d)
  if(g.route)g.d=shortDist(g.d)
  if(!ka(g)){sr=Math.max(0,sr-(g.boss?5:1));g.gone=true}
  }
 }
-const mini=["Замедляют гостя","Бас даёт паузу группе","Объятия и шаг назад","Шоу для группы","Угощает и замедляет","Вся дорога сразу","Пауза на тост","Общее фото и пауза","Ускоряет соседей","Бонус за уход гостя","×3 хедлайнерам","Все в радиусе","×2 быстрым гостям","Три гостя сразу","×2 при шкале >75%","+35% к эффектам"]
+const mini=["Замедляют гостя","Бас даёт паузу группе","Объятия и шаг назад","Танцевальный выход","Угощает и замедляет","Вся дорога сразу","Пауза на тост","Общее фото и пауза","Ускоряет соседей","Бонус за уход гостя","×3 хедлайнерам","Все в радиусе","×2 быстрым гостям","Три гостя сразу","×2 при шкале >75%","+35% к эффектам"]
 const info=[
 'Показывают реплику «Срамота!» и сплёвывают в сторону. Гость замедляется на 55% на 1,6 с.',
 '«Эй, куда?!» Басовая волна накрывает группу и останавливает её на 0,28 с.',
 'Подбегают обнять гостя. Он делает шаг назад и ненадолго останавливается.',
-'Раскрывают парашют над группой и улучшают настроение всем рядом.',
+'Подбегают и исполняют танцевальный мах за спиной гостя. Эффект на всю группу.',
 'Угощает шашлыком всю группу и замедляет её на 55% на 1,6 с.',
 'Резко подъезжает к первому гостю. Сигнал слышат все на маршруте.',
 'Произносит тост. Гость останавливается на 0,62 с.',
@@ -3854,7 +3854,7 @@ const info=[
 Qe.forEach((row,n)=>{row[6]=info[n]+' Сила '+row[4]+' · раз в '+String(row[5]).replace('.',',')+' с.'})
 Qe.map((row,id)=>({row,id})).sort((a,b)=>a.row[2]-b.row[2]||a.id-b.id).forEach(({row:[i,t,e],id:n})=>{let s=document.createElement("button");s.dataset.tower=n;s.innerHTML="<i>"+i+"</i>"+t+"<em>"+e+" ₽</em><small>"+mini[n]+"</small>",s.title=Qe[n][6],s.onclick=()=>{yn=n,qt=null,rn()},Ht("aside").append(s)});function Xl(i){return Bn.some(t=>t.l&&i.k!==t.k&&ji(i,t)<185)}function hr(){return Math.round(Qe[qt.k][2]*qt.l*.8)}Ht('#catalog').innerHTML='Ставь партнёров ближе 185 единиц друг к другу. Пунктир показывает активные пары. Бонус действует вместе с обычной связкой +20%.'+links.map(([a,b,n,d])=>'<p><b>'+Qe[a][1]+' + '+Qe[b][1]+'</b> · '+n+'. '+d+'</p>').join('')
 function rn(){
- const upcoming=Math.min(24,Di||Sn?Re:Re+1)
+ const upcoming=Math.min(64,Di||Sn?Re:Re+1)
  if(Ht('#routes').dataset.w!=upcoming){Ht('#routes').dataset.w=upcoming;const rows=roadPlan(upcoming);Ht('#routes').innerHTML='За волну　'+[0,1,2].map(id=>'<span style="color:'+routeColors[id]+'">➜ '+routeLabels[id]+' · '+rows.filter(r=>r.route===id).reduce((n,r)=>n+r.count,0)+'</span>').join('　')}
  describe();Ht('#district').textContent=districts[district(upcoming)]+' · Платформы: '+floats(upcoming)+(upcoming%4?'':' · Хедлайнер')
  Ht("#inspect").hidden=!qt;Ht("#hp").textContent="★ "+sr,Ht("#money").textContent=Mn+" ₽",Ht("#wave").textContent=waveLabel(upcoming),document.querySelectorAll("aside>button").forEach((i,t)=>{i.className=Number(i.dataset.tower)===yn&&!qt?"on":""}),Ht("#tip").textContent=qt?Qe[qt.k][1]+" • ур. "+qt.l+" • "+Qe[qt.k][6]+(Xl(qt)?" • связка +20%":""):Qe[yn][6]+" • "+(Mn<Qe[yn][2]?"Не хватает рублей":"Выбери площадку \xAB+\xBB"),Ht("#up").hidden=Ht("#sell").hidden=!qt,qt&&(Ht("#up").textContent=qt.l>=7?"Максимум":"↑ "+(levelItems[qt.k][qt.l-1]|| (qt.l===5?"Световая панель":"Золотой венец"))+" · "+hr()+" ₽",Ht("#up").disabled=qt.l>=7||Mn<hr(),Ht("#sell").textContent="Продать за "+Math.floor(qt.p*.7)+" ₽"),Ht("#go").textContent=Sn?"Заново":Di?"Осталось "+(ni+He.length):"▶ "+(!Re?"Начать":Re%4?"Волна "+(Re%4+1):"Этап "+(district(Re+1)+1)),Ht("#go").disabled=!Sn&&(Di||Fn||!Bn.some(i=>i.l)),Ht("#dance").disabled=!Di||Fn||ts>0,Ht("#dance").textContent="♫ Лезгинка "+(es>0?Math.ceil(es)+" с":ts>0?Math.ceil(ts)+" с":"")}function sm(i){Sn||(i&&!i.l&&Mn>=Qe[yn][2]&&(Mn-=Qe[yn][2],Object.assign(i,{l:1,k:yn,p:Qe[yn][2],wait:0})),qt=i?.l?i:null,rn())}Ht("#up").onclick=()=>{Mn-=hr(),qt.p+=hr(),qt.l++,rn()};Ht("#sell").onclick=()=>{Mn+=Math.floor(qt.p*.7),qt.l=0,qt=null,rn()};Ht("#speed").onclick=i=>i.target.textContent="\xD7"+(za=za%3+1);Ht("#pause").onclick=i=>{Fn=!Fn,i.target.textContent=Fn?"▶ Продолжить":"Ⅱ Пауза",rn()};Ht("#dance").onclick=()=>{es=7,ts=32,rn()};Ht("#go").onclick=()=>{if(Sn)return location.reload();Di=!0,ni=planWave(++Re),rr=0,qt=null,rn()};
@@ -3888,7 +3888,7 @@ let playAction=()=>{};function festivalMusic(){
  }
  const playlist=Ht('#playlist'),local=new Audio(),files=Ht('#mp3')
  let custom=[],index=0
- function style(){return playlist.value==='auto'?['disco','chant','funk','wave','brass','neon','samba','folk'][Math.max(0,Re-1)%8]:playlist.value}
+ function style(){return playlist.value==='auto'?['disco','chant','funk','wave','brass','neon','samba','folk','lagoon','pulse','dunes','pier','rally','moon','carnival','highland','chrome','finale'][Math.max(0,Re-1)%18]:playlist.value}
  function switchSong(){step=0;next=0;started=enabled=true;if(!+slider.value)slider.value=35;init();save();update()}
  playlist.onchange=switchSong
  files.onchange=()=>{
@@ -3913,6 +3913,17 @@ let playAction=()=>{};function festivalMusic(){
  if(k===2)tone(now,79,.24,.14)
  }
  const newSongs={
+ lagoon:[94,[41,45,38,36,41,43,45,36],[72,69,65,67,69,72,76,77,74,72,69,65,64,67,72,67],[0,4,7,10,14],[0,6,10],'sine'],
+ pulse:[132,[33,33,36,38,41,40,38,36],[69,72,76,81,79,76,74,72,69,64,67,69,72,74,76,67],[0,2,5,6,8,11,13,14],[0,4,8,12],'square'],
+ dunes:[109,[38,39,38,33,34,36,39,38],[62,63,66,69,70,69,67,66,74,75,74,70,69,66,63,62],[0,1,4,6,9,10,13],[0,3,7,10,14],'triangle'],
+ pier:[117,[43,40,36,38,43,35,36,38],[71,74,79,78,74,71,69,67,64,67,72,76,74,69,71,66],[0,3,4,7,11,15],[0,6,8,13],'sine'],
+ rally:[144,[40,35,38,33,36,38,40,35],[64,71,76,79,83,79,76,74,71,74,78,74,71,67,66,63],[0,2,4,5,7,8,10,12,15],[0,4,6,8,12,14],'sawtooth'],
+ moon:[86,[36,43,41,39,38,36,34,31],[72,75,79,82,79,77,75,74,70,67,65,63,67,70,72,74],[0,5,8,11,14],[0,8],'sine'],
+ carnival:[127,[41,36,38,34,41,36,43,36],[77,76,72,69,70,74,77,81,79,76,72,70,69,65,67,72],[0,3,5,8,9,12,14],[0,3,6,10,12],'triangle'],
+ highland:[138,[35,42,38,40,35,31,33,35],[71,73,74,78,79,78,74,73,76,74,73,71,69,66,69,71],[0,2,3,5,6,9,11,12,14],[0,5,8,13],'triangle'],
+ chrome:[122,[42,38,45,40,42,38,37,40],[78,73,69,66,69,73,76,81,80,76,73,71,69,68,64,66],[0,2,4,6,9,11,13,15],[0,4,8,12],'square'],
+ finale:[136,[36,43,45,41,38,41,43,36],[72,76,79,84,83,81,79,76,77,81,84,86,84,79,76,72],[0,2,3,6,8,10,12,13,15],[0,4,7,8,12],'triangle'],
+
  funk:[112,[41,41,38,36,41,43,38,36],[72,69,67,65,69,72,74,72,77,76,72,69,67,65,64,60],[0,3,5,7,10,12,15],[0,6,9,12],'triangle'],
  wave:[102,[33,36,41,38,33,40,41,43],[69,76,81,79,76,72,71,67,65,72,76,79,81,76,74,72],[0,4,6,10,12],[0,8,11],'sine'],
  brass:[134,[38,43,38,33,34,36,33,38],[74,75,78,79,81,79,78,75,74,69,70,72,75,74,72,69],[0,2,3,6,8,11,14],[0,4,8,10,14],'sawtooth'],
@@ -3929,6 +3940,10 @@ let playAction=()=>{};function festivalMusic(){
  if(mode==='funk'&&[2,7,11,15].includes(j))tone(at,root+12,.13,.31)
  if(mode==='neon'&&j%4===2)tone(at,root+12,.23,.23,'sawtooth')
  if(mode==='wave'&&j%8===0)for(const x of [12,19,24])tone(at,root+x,d*14,.11,'sine')
+ if(['lagoon','moon','pier'].includes(mode)&&j%8===0)for(let add of [12,19,24])tone(at,root+add,d*12,.093)
+ if(['pulse','chrome','rally'].includes(mode)&&j%4===2)tone(at,root+12,d*1.6,.18,'triangle')
+ if(['highland','dunes','carnival'].includes(mode)&&[2,5,9,11,15].includes(j))tone(at,62+j%4,.13,.17,'sine',115)
+ if(mode==='finale'&&j%4===0)for(let add of [19,24,31])tone(at,root+add,d*4,.09)
  if(slot>=0){
  const pitch=melody[(slot+bar*3)%16]+(bar===7&&slot===pattern.length-1?-12:0)
  tone(at,pitch,d*(mode==='wave'?6:2.6),wave==='square'||wave==='sawtooth'?.08:.23,wave)
@@ -4013,10 +4028,11 @@ let shows=[]
 function action(a,e){
  let kind=a.k
  playAction(kind)
- shows.push({a,e,kind,u:0,d:[.72,.8,.89,1.15,.84,1.13,.91,1.25,.78,.85,1.14,1.1,.75,.9,1.1,.91][kind]})
+ shows.push({a,e,kind,u:0,d:[.72,.8,.89,.96,.84,1.13,.91,1.25,.78,.85,1.14,1.1,.75,.9,1.1,.91][kind]})
 }
 function animateShows(){
  for(let a of Bn)if(a.model){a.model.position.set(a.x,11,a.y);a.model.rotation.set(0,0,0)
+ if(a.k===3)for(let g of a.model.children)if(g.isGroup){g.position.set(0,8,0);g.rotation.set(0,0,0);for(let part of g.children){if(part.userData.joint===10)part.rotation.set(0,0,0);if(part.userData.joint===16)part.rotation.z=Math.sign(part.position.x)*2.45}}
  if(a.k===2)for(let child of a.model.children)if(child.isGroup){
  const side=Math.sign(child.position.x);child.position.set(10*side,4,0);child.rotation.y=-side*.5
  for(let arm of child.children)if(arm.position.y===16)arm.rotation.set(0,0,Math.sign(arm.position.x)*2.45)
@@ -4024,6 +4040,21 @@ function animateShows(){
  for(let b of shows){
  const {a,e,u,kind:k}=b,m=a.model
  if(!m||a.k!==k)continue
+ if(k===3){
+ const dancer=m.children.find(o=>o.isGroup)
+ if(!dancer)continue
+ const face=e.face||0,dx=e.x-a.x-34*Math.sin(face),dz=e.y-a.y-34*Math.cos(face)
+ const f=Math.min(1,u/.32,(1-u)/.3),v=f*f*(3-2*f)
+ const sweep=Math.sin(Math.PI*Math.max(0,Math.min(1,(u-.32)/.38)))
+ dancer.position.set(dx*v,8-5*v+3*Math.abs(Math.sin(u*29))*(1-sweep),dz*v)
+ dancer.rotation.y=face*v;dancer.rotation.z=-sweep*.28
+ for(let limb of dancer.children){
+ const sign=Math.sign(limb.position.x)
+ if(limb.userData.joint===10){limb.rotation.z=sign>0?1.65*sweep:0;limb.rotation.x=sign*Math.sin(u*29)*.78*(1-sweep);}
+ if(limb.userData.joint===16)limb.rotation.z=sign*(1.55+.6*Math.sin(u*17))
+ }
+ continue
+ }
  if(k===5||k===7||k===2){
  const dx=e.x-a.x,dz=e.y-a.y,len=Math.hypot(dx,dz)||1
  const f=(u<.36?1-(1-u/.36)**3:u<.6?1:1-((u-.6)/.4)**2)*Math.max(0,1-(k===2?10:43)/len)
@@ -4121,7 +4152,7 @@ function drawMood(){
  $t.globalAlpha=1
  }
 }
-function rm(i){if(!(!Di||Fn||Sn)){if(ts-=i,es-=i,rr-=i,ni&&rr<=0)paradeRow();march(i);He=He.filter(t=>!t.gone).sort((t,e)=>rankOf(e)-rankOf(t));advanceMood(i);for(let t of Bn){if(!t.l||(t.wait-=i*(es>0?2:1)*(1+Math.max(0,...Bn.map(l=>l!==t&&l.k===8&&l.l&&ji(t,l)<=185?.15+.05*l.l:0))))>0)continue;let e=t.k,[,,,n,s,r]=Qe[e],link=comboId(t),o=He.filter(l=>l.hp>(l.reserved||0)&&ji(l,t)<=n*(link===5?1.3:1)),a=o[0];if(e===10&&(a=o.find(l=>l.boss)||a),e===12&&(a=o.find(l=>l.fast)||a),e===14&&(a=o.sort((l,c)=>c.hp/c.max-l.hp/l.max)[0]),!!a){t.wait=r*(link===1?.75:1);action(t,a);for(let l of He)l.hp<=(l.reserved||0)||(e===11?!o.includes(l):e===13?!o.slice(0,3).includes(l):l!==a&&e!==5&&(![1,3,4,7,15].includes(e)||ji(l,a)>(link===3?86:57)))||sendMood(t,l,e,s)}}He=He.filter(t=>t.hp>0?!0:(leaveHappy(t),Mn+=(t.boss?90:5)+(t.gift||0)+(t.premium||0),!1)),sr?!ni&&!He.length&&!ur.length&&(Di=!1,Mn+=86+Re*5+(Re%4===0?90:0),Re===24&&(Sn="Весь город в хорошем настроении!")):Sn="Фестивалю не хватило звёзд",rn()}}var ur=[],en=-.12,Ce=1,Oi=new I(450,0,270),or=.87,We=new Zs,Ii=new Ci(-500,500,300,-300,1,4e3),dr=gm();dr.setSize(dr.shadowMap?1620:1350,dr.shadowMap?972:810,!1);dr.domElement.id="world";nn.before(dr.domElement);We.background=new zt("#87dbea");We.add(new js(0xf3f8ff,0xd7b490,1.55));var ql=new tr(0xffe6c6,2.7);ql.position.set(-400,750,450);We.add(ql);const gpu=!!dr.shadowMap,seaTime={value:0}
+function rm(i){if(!(!Di||Fn||Sn)){if(ts-=i,es-=i,rr-=i,ni&&rr<=0)paradeRow();march(i);He=He.filter(t=>!t.gone).sort((t,e)=>rankOf(e)-rankOf(t));advanceMood(i);for(let t of Bn){if(!t.l||(t.wait-=i*(es>0?2:1)*(1+Math.max(0,...Bn.map(l=>l!==t&&l.k===8&&l.l&&ji(t,l)<=185?.15+.05*l.l:0))))>0)continue;let e=t.k,[,,,n,s,r]=Qe[e],link=comboId(t),o=He.filter(l=>l.hp>(l.reserved||0)&&ji(l,t)<=n*(link===5?1.3:1)),a=o[0];if(e===10&&(a=o.find(l=>l.boss)||a),e===12&&(a=o.find(l=>l.fast)||a),e===14&&(a=o.sort((l,c)=>c.hp/c.max-l.hp/l.max)[0]),!!a){t.wait=r*(link===1?.75:1);action(t,a);for(let l of He)l.hp<=(l.reserved||0)||(e===11?!o.includes(l):e===13?!o.slice(0,3).includes(l):l!==a&&e!==5&&(![1,3,4,7,15].includes(e)||ji(l,a)>(link===3?86:57)))||sendMood(t,l,e,s)}}He=He.filter(t=>t.hp>0?!0:(leaveHappy(t),Mn+=(t.boss?90:5)+(t.gift||0)+(t.premium||0),!1)),sr?!ni&&!He.length&&!ur.length&&(Di=!1,sr=Math.min(15,sr+(Re>=24&&Re%4===0?3:0)),Mn+=86+Re*5+(Re%4===0?90:0),Re===64&&(Sn="Весь город в хорошем настроении!")):Sn="Фестивалю не хватило звёзд",rn()}}var ur=[],en=-.12,Ce=1,Oi=new I(450,0,270),or=.87,We=new Zs,Ii=new Ci(-500,500,300,-300,1,4e3),dr=gm();dr.setSize(dr.shadowMap?1620:1350,dr.shadowMap?972:810,!1);dr.domElement.id="world";nn.before(dr.domElement);We.background=new zt("#87dbea");We.add(new js(0xf3f8ff,0xd7b490,1.55));var ql=new tr(0xffe6c6,2.7);ql.position.set(-400,750,450);We.add(ql);const gpu=!!dr.shadowMap,seaTime={value:0}
 if(gpu){
  dr.shadowMap.enabled=true;dr.shadowMap.type=2
  ql.castShadow=true;ql.position.set(60,750,610);ql.target.position.set(450,0,270);We.add(ql.target)
@@ -4582,7 +4613,19 @@ function fm(i,t){let e="#e64950",n="#218acc",s="#ffd245",r="#955136",o="#fff7e2"
 }
 ie(w,0,11,0,13,2,11,t===2?s:a,"1")
 ie(w,0,22,6,3,1,1,r)
-if(t===3){ie(w,0,32,0,16,5,15,n,"1");for(let y of [15,18])ie(w,0,y,5,10,1.4,1,o)}
+if(t===3){
+ for(let side of [-1,1]){
+ let parts=w.children.filter(obj=>Math.sign(obj.position.x)===side)
+ for(let [y,ys] of [[10,[2,5]],[16,[16,21]]]){
+ let pivot=Ni(w,side*(y===10?3:7),y,0)
+ pivot.userData.joint=y
+ for(let part of parts)if(ys.includes(part.position.y)&&Math.abs(part.position.x)===(y===10?3:part.position.y===16?7:10)){
+ part.position.sub(pivot.position);pivot.add(part)
+ if(y===16){part.rotation.z=0;part.position.set(0,part.position.y===0?-5:-11,0)}
+ }
+ }
+ }
+ ie(w,0,32,0,16,5,15,n,"1");for(let y of [15,18])ie(w,0,y,5,10,1.4,1,o)}
 if(t===2)ie(w,0,29,0,16,2,16,R,"1")
 if(A===2){ie(w,0,19,4,13,3,6,s);Pe(w,0,16,6,4,4,3,o)}
 return w}function p(m,b,R){h(m,R/2+4,b,11,R,12,a);for(let A of[.29,.75])h(m,4+A*R,b+6,10,10,2,sn,"1").rotation.x=Math.PI/2,d(m,4+A*R,b+7,6,6,3,t===1?c:e)}function u(m){h(0,12,0,36,22,25,m),h(0,23,0,40,3,28,o);for(let b of[-1,1])g(b*16,-9,45);for(let b=-3;b<=3;b++)h(b*6,44,-2,6,5,27,b%2?o:m).rotation.x=.15}function S(m){let b=m?s:o;h(0,12,0,48,13,23,b),h(0,m?27:21,0,m?45:28,m?21:10,21,a),h(0,m?38:27,0,m?47:30,3,23,b);for(let R of[-1,1]){for(let A of[-15,15])h(A,7,R*12,13,5,13,a,"1").rotation.x=Math.PI/2,d(A,7,R*15,7,7,2,o);for(let A=0;A<(m?4:2);A++)h((A-(m?1.5:.5))*(m?11:13),m?27:21,R*10.6,m?9:11,m?13:7,1,"#58abc9");h(24,13,R*7,2,5,6,s)}m&&h(0,41,0,15,5,11,o)}switch(t){case 0:for(let m of[-1,1])h(m*16,6,0,4,12,11,r);h(0,11,0,46,3,14,r),h(0,19,-7,46,12,3,r),x(-10,1,l,2),x(10,1,n,2);break;case 1:_(),p(-17,-6,32),p(17,-6,32),x(0,-5,n),h(0,14,9,32,19,12,a);for(let m of[-1,1])f(m*8,24,9,11,2,c),h(0,10+m*4,16,27,2,2,l);break;case 2:_(),x(-10,0,e,1).rotation.y=.5,x(10,0,o,1).rotation.y=-.5;for(let m=0;m<8;m++)d(19*Math.cos(m*.785),5,19*Math.sin(m*.785),5,4,5,s);break;case 3:_();for(let m of[-19,19])g(m,0,52);h(0,52,0,43,4,4,e);for(let m of[-9,9])h(m,46,0,1,13,1,o);h(0,40,0,24,2,3,s),x(0,0,l,1).position.y=8;break;case 4:h(0,10,0,33,19,22,a),h(0,22,0,34,6,22,"#ff7634");for(let m of[-12,-4,4,12]){h(m,27,0,2,2,33,Ne);for(let b of[-7,0,7])h(m,27,b,6,6,6,b?r:e)}g(-15,-10,49),h(-15,49,-10,26,8,26,e,".2");break;case 5:S(!1);break;case 6:_(),x(-5,0,"#8640af",1),g(9,8,31),d(9,32,8,10,11,10,s),h(-6,37,0,18,3,17,a),f(-6,41,0,13,7,a);break;case 7:S(!0);break;case 8:u(c),f(0,55,0,18,16,o),f(0,64,0,16,1,r),d(10,56,0,10,12,7,o);break;case 9:u(e);for(let m of[-1,0,1]){let b=m?30:34;h(m*13,b,6,12,m?10:17,11,m?n:l),h(m*13,b,6,3,m?11:18,12,s)}h(0,55,0,19,16,18,l),h(0,55,0,4,19,19,s);break;case 10:_(),p(-16,0,43),p(16,0,43),x(0,0,e),d(-3,17,8,16,16,8,e),h(4,24,8,4,24,4,s).rotation.z=-.65,h(0,49,0,42,4,5,a);for(let m of[-15,-5,5,15])d(m,50,3,7,7,7,s);break;case 11:_();for(let m of[-1,1])f(m*12,13,0,20,20,e),f(m*12,24,0,21,3,Ne),h(m*6,33,0,3,24,3,r).rotation.z=m*.85;g(0,-13,36),f(0,37,-13,23,3,s);break;case 12:h(0,11,0,32,19,20,l);for(let m of[-1,1])d(14*m,6,9,12,12,6,a);for(let m=0;m<5;m++){let b=m*8-16,R=53-Math.abs(b)*.8,A=m%2?7:-6;h(b,R/2,A,1,R,1,o),d(b,R,A,18,23,18,ns[m])}break;case 13:_();for(let m=-1;m<=1;m++)for(let b=-1;b<=1;b++)h(m*11,5,b*11,10,2,10,ns[(m+3*b+6)%6]);g(0,0,34),d(0,34,0,34,34,34,"#67d8ff");for(let m=0;m<3;m++)h(0,34,0,35,3,35,l,"1").rotation.x=m*1.04;break;case 14:_(),x(-9,0,n);for(let m of[-1,1])h(7+m*7,23,7,5,27,5,s,"1");d(7,11,7,20,10,7,s),h(14,39,7,6,14,6,s,"3"),f(14,46,7,16,2,r);break;case 15:u(n),h(0,55,0,5,22,5,"#ffb34e","4"),d(0,67,0,24,23,24,"#ff91b5"),d(0,79,0,9,9,9,e);break}}function pm(){Ii.zoom=Ce,Ii.updateProjectionMatrix(),Ii.position.set(Math.sin(en)*1300*Math.cos(or),1300*Math.sin(or),Math.cos(en)*1300*Math.cos(or)).add(Oi),Ii.lookAt(Oi);let i=[...Re?He:hm,...ur];Vl.forEach(e=>e.visible=!1);floatCache.forEach(g=>g.visible=false);let t=Array(8).fill(0);i.forEach((e,n)=>{e.id??=um++;let s=e.style??e.id%8,r=s+8*t[s]++,o=Vl[r]??=cm(s);o.visible=!0;
